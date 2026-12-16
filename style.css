@@ -6,7 +6,7 @@ header { margin-bottom: 28px; }
 .eyebrow { color: #a5b4fc; font-size: 12px; font-weight: 800; letter-spacing: .18em; }
 h1 { margin: 5px 0 4px; font-size: clamp(32px, 8vw, 48px); line-height: 1.1; letter-spacing: -.04em; }
 .intro, .muted { color: #aab4cc; }
-.progress-card, .archive, .admin { border: 1px solid #29334c; border-radius: 18px; background: #131b2e; padding: 22px; margin-bottom: 20px; }
+.progress-card, .archive, .admin, .visitor-card { border: 1px solid #29334c; border-radius: 18px; background: #131b2e; padding: 22px; margin-bottom: 20px; }
 .progress-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .count { font-size: 38px; font-weight: 800; letter-spacing: -.04em; }
 .progress-top strong { color: #a5b4fc; font-size: 20px; }
@@ -41,35 +41,10 @@ button.secondary { background: #29334c; color: #eef2ff; }
 .admin a { color: #a5b4fc; font-size: 13px; }
 footer { color: #8490aa; text-align: center; font-size: 12px; padding: 8px 0; }
 [hidden] { display: none !important; }
-@media (max-width: 520px) { .wrap { padding-top: 32px; } .progress-card, .archive, .admin { padding: 17px; } .publish-form { grid-template-columns: 1fr; } .post { grid-template-columns: 1fr; } .published-label { justify-self: start; } }
-.visitor-card {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin: 1.25rem 0;
-  padding: 1rem 1.25rem;
-  color: inherit;
-  font-family: inherit;
-  background: rgba(128, 128, 128, 0.1);
-  border: 1px solid rgba(128, 128, 128, 0.35);
-  border-radius: 14px;
-}
 
-.visitor-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
+.visitor-card { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.visitor-item { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.visitor-num { font-size: 32px; font-weight: 800; line-height: 1.15; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.visitor-label { color: #aab4cc; font-size: 13px; }
 
-.visitor-num {
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.visitor-label {
-  font-size: 0.85rem;
-  opacity: 0.7;
-}
+@media (max-width: 520px) { .wrap { padding-top: 32px; } .progress-card, .archive, .admin, .visitor-card { padding: 17px; } .publish-form { grid-template-columns: 1fr; } .post { grid-template-columns: 1fr; } .published-label { justify-self: start; } .visitor-num { font-size: 28px; } }
