@@ -53,38 +53,72 @@
       </div>
       <p id="status" class="status" role="status"></p>
     </details>
+
+    <div id="visitor-stats" class="muted small">
+      Visitors today: <span id="today-count">Loading...</span><br>
+      Visitors in total: <span id="total-count">Loading...</span>
+    </div>
+
     <footer>Times are scheduled in India Standard Time (IST).</footer>
   </main>
-<script data-goatcounter="https://translationtracker.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script><div id="visitor-stats">
-  Visitors today= <span id="today-count">Loading...</span><br>
-  Visitors in total= <span id="total-count">Loading...</span>
-</div><script>
-(function () {
-  function loadCounter(start, element) {
-    var url = "https://translationtracker.goatcounter.com/counter/TOTAL.json";
-    if (start) url += "?start=" + start;
 
-    fetch(url)
-      .then(response => {
-        if (!response.ok) throw new Error("Unavailable");
-        return response.json();
-      })
-      .then(data => {
-        document.getElementById(element).textContent = data.count;
-      })
-      .catch(() => {
-        document.getElementById(element).textContent = "Unavailable";
-      });
-  }
+  <script>
+    // Open this page once with ?skipgc at the end of the URL
+    // to stop counting your own visits in this browser.
+    try {
+      if (location.search.indexOf("skipgc") !== -1) {
+        localStorage.setItem("skipgc", "t");
+      }
+    } catch (e) {}
+  </script>
+  <script data-goatcounter="https://translationtracker.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
 
-  var now = new Date();
-  var today = now.getFullYear() + "-" +
-    String(now.getMonth() + 1).padStart(2, "0") + "-" +
-    String(now.getDate()).padStart(2, "0");
+  <script>
+  (function () {
+    // Must match the time zone in your GoatCounter site settings.
+    var SITE_TZ = "Asia/Kolkata";
 
-  loadCounter(today, "today-count");
-  loadCounter("", "total-count");
-})();
-</script></body>
+    function todayInSiteTZ() {
+      try {
+        // The en-CA locale formats dates as YYYY-MM-DD.
+        return new Intl.DateTimeFormat("en-CA", {
+          timeZone: SITE_TZ,
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).format(new Date());
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function loadCounter(start, elementId) {
+      var el = document.getElementById(elementId);
+      var url = "https://translationtracker.goatcounter.com/counter/TOTAL.json";
+      if (start) url += "?start=" + encodeURIComponent(start);
+
+      fetch(url)
+        .then(function (response) {
+          if (!response.ok) throw new Error("Unavailable");
+          return response.json();
+        })
+        .then(function (data) {
+          el.textContent = data.count;
+        })
+        .catch(function () {
+          el.textContent = "Unavailable";
+        });
+    }
+
+    var today = todayInSiteTZ();
+    if (today) {
+      loadCounter(today, "today-count");
+    } else {
+      document.getElementById("today-count").textContent = "Unavailable";
+    }
+    loadCounter("", "total-count");
+  })();
+  </script>
+</body>
 </html>
