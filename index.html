@@ -57,5 +57,21 @@
   </main>
 <script data-goatcounter="https://translationtracker.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<div id="visitor-stats">
+  <p>Total visitors:</p>
+  <span id="total-visitors">Loading...</span>
+</div>
+
+<script>
+  var counterTimer = setInterval(function () {
+    if (window.goatcounter && window.goatcounter.visit_count) {
+      clearInterval(counterTimer);
+      window.goatcounter.visit_count({
+        path: "TOTAL",
+        append: "#total-visitors"
+      });
+    }
+  }, 100);
+</script>
 </body>
 </html>
