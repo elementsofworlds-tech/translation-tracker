@@ -5,7 +5,7 @@
   const adminPostsEl = document.getElementById("admin-posts");
   const loginPanel = document.getElementById("login-panel");
   const adminPanel = document.getElementById("admin-panel");
-  const total = 24;
+  const total = 26;
 
   if (!cfg.SUPABASE_URL || cfg.SUPABASE_URL.startsWith("PASTE_") ||
       !cfg.SUPABASE_ANON_KEY || cfg.SUPABASE_ANON_KEY.startsWith("PASTE_")) {
