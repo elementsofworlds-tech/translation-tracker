@@ -42,3 +42,34 @@ button.secondary { background: #29334c; color: #eef2ff; }
 footer { color: #8490aa; text-align: center; font-size: 12px; padding: 8px 0; }
 [hidden] { display: none !important; }
 @media (max-width: 520px) { .wrap { padding-top: 32px; } .progress-card, .archive, .admin { padding: 17px; } .publish-form { grid-template-columns: 1fr; } .post { grid-template-columns: 1fr; } .published-label { justify-self: start; } }
+.visitor-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  color: inherit;
+  font-family: inherit;
+  background: rgba(128, 128, 128, 0.1);
+  border: 1px solid rgba(128, 128, 128, 0.35);
+  border-radius: 14px;
+}
+
+.visitor-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.visitor-num {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.visitor-label {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
