@@ -56,16 +56,31 @@
     <footer>Times are scheduled in India Standard Time (IST).</footer>
   </main>
 <script data-goatcounter="https://translationtracker.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+        async src="//gc.zgo.at/count.js">
 <div id="visitor-stats">
-  <p>Total visitors:</p>
-  <span id="total-visitors">Loading...</span>
+  <p><strong>Today's Visitors</strong></p>
+  <div id="today-visitors">Loading...</div>
+
+  <p><strong>Total Visitors</strong></p>
+  <div id="total-visitors">Loading...</div>
 </div>
 
 <script>
   var counterTimer = setInterval(function () {
     if (window.goatcounter && window.goatcounter.visit_count) {
       clearInterval(counterTimer);
+
+      const today = new Date();
+      const date = today.getFullYear() + "-" +
+        String(today.getMonth() + 1).padStart(2, "0") + "-" +
+        String(today.getDate()).padStart(2, "0");
+
+      window.goatcounter.visit_count({
+        path: "TOTAL",
+        start: date,
+        append: "#today-visitors"
+      });
+
       window.goatcounter.visit_count({
         path: "TOTAL",
         append: "#total-visitors"
