@@ -56,24 +56,18 @@
     <footer>Times are scheduled in India Standard Time (IST).</footer>
   </main>
 <script data-goatcounter="https://translationtracker.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js">
-<div id="visitor-stats">
-  Visitors today= <span id="today-count">...</span><br>
-  Visitors in total= <span id="total-count">...</span>
-</div>
-
-<script>
+        async src="//gc.zgo.at/count.js"></script><div id="visitor-stats">
+  Visitors today= <span id="today-count">Loading...</span><br>
+  Visitors in total= <span id="total-count">Loading...</span>
+</div><script>
 (function () {
-  const date = new Date();
-  const today = date.getFullYear() + "-" +
-    String(date.getMonth() + 1).padStart(2, "0") + "-" +
-    String(date.getDate()).padStart(2, "0");
+  function loadCounter(start, element) {
+    var url = "https://translationtracker.goatcounter.com/counter/TOTAL.json";
+    if (start) url += "?start=" + start;
 
-  function getCount(start, element) {
-    fetch("https://translationtracker.goatcounter.com/counter/TOTAL.json" +
-      (start ? "?start=" + start : ""))
+    fetch(url)
       .then(response => {
-        if (!response.ok) throw new Error("Counter unavailable");
+        if (!response.ok) throw new Error("Unavailable");
         return response.json();
       })
       .then(data => {
@@ -84,9 +78,13 @@
       });
   }
 
-  getCount(today, "today-count");
-  getCount("", "total-count");
+  var now = new Date();
+  var today = now.getFullYear() + "-" +
+    String(now.getMonth() + 1).padStart(2, "0") + "-" +
+    String(now.getDate()).padStart(2, "0");
+
+  loadCounter(today, "today-count");
+  loadCounter("", "total-count");
 })();
-</script>
-</body>
+</script></body>
 </html>
