@@ -58,35 +58,35 @@
 <script data-goatcounter="https://translationtracker.goatcounter.com/count"
         async src="//gc.zgo.at/count.js">
 <div id="visitor-stats">
-  <p><strong>Today's Visitors</strong></p>
-  <div id="today-visitors">Loading...</div>
-
-  <p><strong>Total Visitors</strong></p>
-  <div id="total-visitors">Loading...</div>
+  Visitors today= <span id="today-count">...</span><br>
+  Visitors in total= <span id="total-count">...</span>
 </div>
 
 <script>
-  var counterTimer = setInterval(function () {
-    if (window.goatcounter && window.goatcounter.visit_count) {
-      clearInterval(counterTimer);
+(function () {
+  const date = new Date();
+  const today = date.getFullYear() + "-" +
+    String(date.getMonth() + 1).padStart(2, "0") + "-" +
+    String(date.getDate()).padStart(2, "0");
 
-      const today = new Date();
-      const date = today.getFullYear() + "-" +
-        String(today.getMonth() + 1).padStart(2, "0") + "-" +
-        String(today.getDate()).padStart(2, "0");
-
-      window.goatcounter.visit_count({
-        path: "TOTAL",
-        start: date,
-        append: "#today-visitors"
+  function getCount(start, element) {
+    fetch("https://translationtracker.goatcounter.com/counter/TOTAL.json" +
+      (start ? "?start=" + start : ""))
+      .then(response => {
+        if (!response.ok) throw new Error("Counter unavailable");
+        return response.json();
+      })
+      .then(data => {
+        document.getElementById(element).textContent = data.count;
+      })
+      .catch(() => {
+        document.getElementById(element).textContent = "Unavailable";
       });
+  }
 
-      window.goatcounter.visit_count({
-        path: "TOTAL",
-        append: "#total-visitors"
-      });
-    }
-  }, 100);
+  getCount(today, "today-count");
+  getCount("", "total-count");
+})();
 </script>
 </body>
 </html>
