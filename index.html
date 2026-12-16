@@ -37,6 +37,17 @@
       </div>
     </section>
 
+    <section id="visitor-stats" class="visitor-card" aria-label="Visitor statistics">
+      <div class="visitor-item">
+        <span id="today-count" class="visitor-num">…</span>
+        <span class="visitor-label">Visitors today</span>
+      </div>
+      <div class="visitor-item">
+        <span id="total-count" class="visitor-num">…</span>
+        <span class="visitor-label">Visitors in total</span>
+      </div>
+    </section>
+
     <details class="admin">
       <summary>Admin</summary>
       <div id="login-panel">
@@ -53,11 +64,6 @@
       </div>
       <p id="status" class="status" role="status"></p>
     </details>
-
-    <div id="visitor-stats" class="muted small">
-      Visitors today: <span id="today-count">Loading...</span><br>
-      Visitors in total: <span id="total-count">Loading...</span>
-    </div>
 
     <footer>Times are scheduled in India Standard Time (IST).</footer>
   </main>
@@ -107,7 +113,7 @@
           el.textContent = data.count;
         })
         .catch(function () {
-          el.textContent = "Unavailable";
+          el.textContent = "N/A";
         });
     }
 
@@ -115,7 +121,7 @@
     if (today) {
       loadCounter(today, "today-count");
     } else {
-      document.getElementById("today-count").textContent = "Unavailable";
+      document.getElementById("today-count").textContent = "N/A";
     }
     loadCounter("", "total-count");
   })();
